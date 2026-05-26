@@ -7,14 +7,10 @@ applicative-order strategy using alpha, beta, and eta conversions.
 
 ## Project structure
 
-- `lambda_calculus.py` -- Lambda calculus interpreter implementation.
-  - AST nodes: `Var`, `Abs`, `App` (immutable, frozen dataclasses)
-  - Parser: string to AST conversion supporting `\x. x`, `(\x. x) y`
-  - Conversions: alpha (capture-avoiding), beta, eta
-  - Reduction strategies: normal-order, applicative-order
-  - Interpreter with step-by-step computational process trace
-  - LaTeX visualization of reduction sequences
-  - AOP-style input validation decorators
+- `lambda_calculus.py` -- Lambda calculus interpreter: immutable AST
+  (`Var`, `Abs`, `App`), parser, alpha/beta/eta conversions, normal-order
+  and applicative-order reduction, step-by-step trace, LaTeX visualization,
+  AOP-style input validation.
 - `lambda_calculus_test.py` -- unit and PBT tests.
 - `requirements.txt` -- test dependencies (hypothesis).
 
@@ -94,11 +90,10 @@ The trace can also be visualized as LaTeX formulas by calling
 ## Changelog
 
 - 25.05.2026 - 1
-  - Implement Lab 3 variant 6 Lambda-calculus interpreter.
-  - Add unit tests, PBT tests, and Church numeral factorial example.
-  - Verify the implementation with strict mypy checks locally.
+  Implement Lambda-calculus interpreter, unit tests, PBT tests,
+  Church numeral factorial example, mypy strict verification.
 - 23.05.2026 - 0
-  - Start from the laboratory template.
+  Start from laboratory template.
 
 ## Design notes
 
