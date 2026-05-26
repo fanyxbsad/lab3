@@ -472,59 +472,31 @@ def _alpha_equivalent(
 def _next_beta_step(term: Term, strategy: Strategy) -> Optional[
     _ReductionCandidate
 ]:
-    reducer = (
-        _normal_beta_step if strategy == "normal" else _applicative_beta_step
-    )
-    return reducer(term)
+    return _beta_step(term, normal=(strategy == "normal"))
 
 
-def _normal_beta_step(term: Term) -> Optional[_ReductionCandidate]:
+def _beta_step(term: Term, normal: bool) -> Optional[_ReductionCandidate]:
     if isinstance(term, App):
-        if isinstance(term.func, Abs):
+        if normal and isinstance(term.func, Abs):
             return _make_beta_candidate(term)
-        function_candidate = _normal_beta_step(term.func)
-        if function_candidate is not None:
-            return _wrap_candidate(
-                function_candidate,
-                lambda changed: App(changed, term.arg),
-            )
-        argument_candidate = _normal_beta_step(term.arg)
-        if argument_candidate is not None:
-            return _wrap_candidate(
-                argument_candidate,
-                lambda changed: App(term.func, changed),
-            )
-        return None
-    if isinstance(term, Abs):
-        body_candidate = _normal_beta_step(term.body)
-        if body_candidate is not None:
-            return _wrap_candidate(
-                body_candidate,
-                lambda changed: Abs(term.param, changed),
-            )
-    return None
-
-
-def _applicative_beta_step(term: Term) -> Optional[_ReductionCandidate]:
-    if isinstance(term, App):
         if not isinstance(term.func, Abs):
-            function_candidate = _applicative_beta_step(term.func)
-            if function_candidate is not None:
+            func_candidate = _beta_step(term.func, normal)
+            if func_candidate is not None:
                 return _wrap_candidate(
-                    function_candidate,
+                    func_candidate,
                     lambda changed: App(changed, term.arg),
                 )
-        argument_candidate = _applicative_beta_step(term.arg)
-        if argument_candidate is not None:
+        arg_candidate = _beta_step(term.arg, normal)
+        if arg_candidate is not None:
             return _wrap_candidate(
-                argument_candidate,
+                arg_candidate,
                 lambda changed: App(term.func, changed),
             )
         if isinstance(term.func, Abs):
             return _make_beta_candidate(term)
         return None
     if isinstance(term, Abs):
-        body_candidate = _applicative_beta_step(term.body)
+        body_candidate = _beta_step(term.body, normal)
         if body_candidate is not None:
             return _wrap_candidate(
                 body_candidate,

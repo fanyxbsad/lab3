@@ -1,36 +1,41 @@
-# GROUP-NAME - lab 3 - variant 6
+# GROUP 6 - lab 3 - variant 6
 
-This project implements a small Lambda-calculus interpreter for Lab 3,
-variant 6. It accepts lambda terms as immutable Python objects or as strings,
-then reduces them with normal-order or applicative-order strategy.
-
-The interpreter records the computational process as a sequence of alpha,
-beta, and eta conversions. Each trace step contains the source term, the
-replacement made by the interpreter, and the resulting term.
+This project implements a Lambda-calculus interpreter for Lab 3, variant 6.
+It accepts lambda terms as immutable Python objects (eDSL composition of
+`Var`, `Abs`, `App`) or as strings, then reduces them with normal-order or
+applicative-order strategy using alpha, beta, and eta conversions.
 
 ## Project structure
 
-- `lambda_calculus.py` -- immutable AST, parser, interpreter, trace model,
-  LaTeX visualization, and input validation decorators.
-- `lambda_calculus_test.py` -- unit tests, practical examples, a factorial
-  example with Church numerals, and property-based tests.
-- `requirements.txt` -- runtime and test dependencies used by CI.
+- `lambda_calculus.py` -- Lambda calculus interpreter implementation.
+  - AST nodes: `Var`, `Abs`, `App` (immutable, frozen dataclasses)
+  - Parser: string to AST conversion supporting `\x. x`, `(\x. x) y`
+  - Conversions: alpha (capture-avoiding), beta, eta
+  - Reduction strategies: normal-order, applicative-order
+  - Interpreter with step-by-step computational process trace
+  - LaTeX visualization of reduction sequences
+  - AOP-style input validation decorators
+- `lambda_calculus_test.py` -- unit and PBT tests.
+- `requirements.txt` -- test dependencies (hypothesis).
 
 ## Features
 
-- Immutable term data model: `Var`, `Abs`, and `App`.
-- String input language with variables, abstractions, applications, and
-  parentheses.
-- Normal-order and applicative-order beta reduction.
-- Capture-avoiding substitution with alpha conversion.
-- Eta conversion after beta reduction is finished.
-- Computational trace with before/replacement/after strings for every step.
-- LaTeX visualization as a sequence of formulas.
-- Logging through the standard `logging` module.
-- Aspect-oriented input validation through public API decorators.
-- Direct PBT generator for the Lambda term data type. Tests build `Var`,
-  `Abs`, and `App` values directly instead of converting from lists.
-- Strict typing. The project is verified locally with `mypy . --strict`.
+- String parser supporting `\x. x`, parenthesized applications `(\x. x) y`
+- eDSL object composition with `Var`, `Abs`, `App` dataclasses
+- Normal-order and applicative-order reduction strategies
+- Alpha conversion with capture avoidance
+- Beta reduction with capture-avoiding substitution
+- Eta conversion (automatic after beta reduction is finished)
+- Step-by-step reduction trace (before / replacement / after)
+- LaTeX visualization as a sequence of formulas
+- Church numerals: zero, successor, multiplication, predecessor
+- Church booleans: true, false, if
+- Y combinator with factorial as a complex test
+- Logging via Python `logging` module
+- AOP-style input validation decorators for all public API methods
+- PBT: `test_pbt_parser_round_trips_generated_terms`,
+  `test_pbt_alpha_equivalence_is_reflexive_for_generated_terms`
+- Strict typing verified with `mypy . --strict`
 
 ## Computational process examples
 
@@ -84,7 +89,7 @@ The trace can also be visualized as LaTeX formulas by calling
 
 ## Contribution
 
-- GROUP-MEMBER (EMAIL) -- implementation, tests, and README.
+- Fan Yuxin (2568823977@qq.com) -- implementation, tests, and README.
 
 ## Changelog
 
@@ -92,20 +97,21 @@ The trace can also be visualized as LaTeX formulas by calling
   - Implement Lab 3 variant 6 Lambda-calculus interpreter.
   - Add unit tests, PBT tests, and Church numeral factorial example.
   - Verify the implementation with strict mypy checks locally.
-- 25.05.2026 - 0
+- 23.05.2026 - 0
   - Start from the laboratory template.
 
 ## Design notes
 
-- The AST is immutable. This makes every reduction step explicit: a conversion
-  returns a new term and leaves the previous term available for trace output.
-- A mutable tree could update nodes in place and reduce allocation, but the
-  trace would need defensive copies after every change. For this assignment the
-  immutable version is safer, easier to test, and better aligned with
-  Lambda-calculus substitution semantics.
-- Public API validation is separated from interpreter logic by decorators.
-  This keeps parser and reducer code focused on computation while still
-  checking input types, empty strings, strategy names, and reduction limits.
-- Property-based tests generate Lambda terms directly with Hypothesis recursive
-  strategies. This keeps generated inputs meaningful for this domain and avoids
-  indirect `from_list`-style conversions.
+- The AST is immutable (`frozen=True` dataclasses). This makes every reduction
+  step explicit: a conversion returns a new term and leaves the previous term
+  available for trace output. A mutable tree could update nodes in place, but
+  the trace would need defensive copies after every change. The immutable
+  version is safer and better aligned with Lambda-calculus substitution
+  semantics.
+- Public API validation is separated from interpreter logic by AOP-style
+  decorators (`validate_arguments`). This keeps parser and reducer code
+  focused on computation while still checking input types, empty strings,
+  strategy names, and reduction limits.
+- Property-based tests generate Lambda terms directly with Hypothesis
+  recursive strategies (`st.recursive`). This keeps generated inputs
+  meaningful for the Lambda-calculus domain.

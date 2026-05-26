@@ -19,13 +19,11 @@ from lambda_calculus import (
     to_source,
 )
 
-
 def church(number: int) -> Term:
     term: Term = Var("x")
     for _ in range(number):
         term = App(Var("f"), term)
     return Abs("f", Abs("x", term))
-
 
 def apply_many(function: Term, *arguments: Term) -> Term:
     term = function
