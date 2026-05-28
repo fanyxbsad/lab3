@@ -710,7 +710,9 @@ def _run_demo() -> None:
     ]
     for label, source, strategy, limit in examples:
         result = interp.reduce(
-            interp.parse(source), strategy=strategy, limit=limit,
+            interp.parse(source),
+            strategy=cast(Strategy, strategy),
+            limit=limit,
         )
         print(f"\n{'=' * 60}")
         print(f"  {label}")
