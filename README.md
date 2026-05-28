@@ -10,7 +10,8 @@ applicative-order strategy using alpha, beta, and eta conversions.
 - `lambda_calculus.py` -- Lambda calculus interpreter: immutable AST
   (`Var`, `Abs`, `App`), parser, alpha/beta/eta conversions, normal-order
   and applicative-order reduction, step-by-step trace, LaTeX visualization,
-  AOP-style input validation.
+  AOP-style input validation. Run directly (`python lambda_calculus.py`)
+  to print the computational process examples.
 - `lambda_calculus_test.py` -- unit and PBT tests.
 - `requirements.txt` -- test dependencies (hypothesis).
 
@@ -82,6 +83,10 @@ status: normal form
 
 The trace can also be visualized as LaTeX formulas by calling
 `LambdaInterpreter.visualize_latex(result)`.
+
+The CI pipeline runs `python lambda_calculus.py` and prints the full
+reduction trace for each example directly in the GitHub Actions log, so
+the step-by-step computational process is visible in every CI report.
 
 ## Contribution
 

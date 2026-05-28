@@ -687,3 +687,35 @@ def _unsafe_substitute(term: Term, variable: str, replacement: Term) -> Term:
         term.param,
         _unsafe_substitute(term.body, variable, replacement),
     )
+
+
+def _run_demo() -> None:
+    interp = LambdaInterpreter()
+    examples = [
+        ("Beta reduction (identity function)", r"(\x. x) y", "normal", 10),
+        ("Alpha conversion prevents capture", r"(\x. \y. x) y", "normal", 10),
+        ("Eta conversion after beta", r"(\y. \x. y x) f", "normal", 10),
+        (
+            "Applicative order hits limit (Omega)",
+            r"(\x. y) ((\z. z z) (\z. z z))",
+            "applicative",
+            5,
+        ),
+        (
+            "Normal order avoids Omega (same term)",
+            r"(\x. y) ((\z. z z) (\z. z z))",
+            "normal",
+            10,
+        ),
+    ]
+    for label, source, strategy, limit in examples:
+        result = interp.reduce(interp.parse(source), strategy=strategy, limit=limit)
+        print(f"\n{'=' * 60}")
+        print(f"  {label}")
+        print(f"{'=' * 60}")
+        print(result.describe())
+    print()
+
+
+if __name__ == "__main__":
+    _run_demo()
