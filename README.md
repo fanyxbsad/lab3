@@ -38,48 +38,16 @@ applicative-order strategy using alpha, beta, and eta conversions.
 
 The simplest beta reduction replaces `x` by `y` in the body `x`.
 
-```text
-initial: (\x. x) y
-step 1: beta
-  before:      (\x. x) y
-  replacement: replace x with y in x
-  after:       y
-final: y
-status: normal form
-```
+![diagram1.svg](diagram1.svg)
 
 Alpha conversion appears when direct substitution would capture a free
 variable. In `(\x. \y. x) y`, the inner `y` is renamed before beta reduction.
 
-```text
-initial: (\x. \y. x) y
-step 1: alpha
-  before:      (\x. \y. x) y
-  replacement: rename y to y_1 to avoid capture
-  after:       (\x. \y_1. x) y
-step 2: beta
-  before:      (\x. \y_1. x) y
-  replacement: replace x with y in \y_1. x
-  after:       \y_1. y
-final: \y_1. y
-status: normal form
-```
+![diagram2.svg](diagram2.svg)
 
 Eta conversion is applied after beta reduction is over.
 
-```text
-initial: (\y. \x. y x) f
-step 1: beta
-  before:      (\y. \x. y x) f
-  replacement: replace y with f in \x. y x
-  after:       \x. f x
-step 2: eta
-  before:      \x. f x
-  replacement: replace \x. f x with f
-  after:       f
-final: f
-status: normal form
-```
+![diagram3.svg](diagram3.svg)
 
 The trace can also be visualized as LaTeX formulas by calling
 `LambdaInterpreter.visualize_latex(result)`.
